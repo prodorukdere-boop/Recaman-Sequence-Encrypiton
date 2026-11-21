@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Recamán Cipher | Şifreleme</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">R</span>
+        <span>RECAMÁN <b>CIPHER</b></span>
+      </a>
+      <span class="status"><i></i> Yerel uygulama</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> MATEMATİK VE KRİPTOGRAFİ</div>
+      <h1>Metinlerinizi <span>şifreleyin.</span></h1>
+      <p>Recamán tabanlı sayısal eşleştirme sistemiyle metinleri dönüştürün ve şifreli mesajları tekrar çözün.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <h2>Şifreleme paneli</h2>
+          <p>İşlem türünü ve anahtar değerini belirleyin.</p>
+        </div>
+        <span class="secure-label"><span>✦</span> C diliyle çalışır</span>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="İşlem türü">
+        <button class="mode active" id="encryptTab" role="tab" aria-selected="true" type="button">
+          <span class="mode-icon">↗</span>
+          <span><b>Metin Şifrele</b><small>Metinden sayısal koda</small></span>
+        </button>
+        <button class="mode" id="decryptTab" role="tab" aria-selected="false" type="button">
+          <span class="mode-icon">↙</span>
+          <span><b>Şifre Çöz</b><small>Sayısal koddan metne</small></span>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="key">Anahtar değeri</label>
+          <div class="input-wrap key-wrap">
+            <span class="input-symbol">#</span>
+            <input id="key" type="number" value="3" step="1">
+          </div>
+          <small class="hint">Şifreleme ve çözme sırasında aynı anahtar kullanılmalıdır.</small>
+        </div>
+
+        <div class="field">
+          <label for="sourceText" id="sourceLabel">Şifrelenecek metin</label>
+          <textarea id="sourceText" rows="5" placeholder="Metninizi buraya yazın...">MERHABA DÜNYA</textarea>
+          <div class="field-footer"><span id="inputHelp">A–Z harfleri sayısal kodlara dönüştürülür.</span><span id="charCount">13 karakter</span></div>
+        </div>
+
+        <button class="primary-button" id="runButton" type="button">
+          <span id="buttonIcon">✧</span><span id="buttonText">Metni Şifrele</span><span class="arrow">→</span>
+        </button>
+
+        <div class="result-area">
+          <div class="result-heading">
+            <label>İşlem sonucu</label>
+            <span class="result-state" id="resultState">SONUÇ BEKLENİYOR</span>
+          </div>
+          <div class="result-box" id="result" aria-live="polite">Sonuç burada görüntülenecek.</div>
+          <div class="result-actions">
+            <span id="resultInfo">İşlem tamamlandığında sonuç burada yer alır.</span>
+            <button class="copy-button" id="copyButton" type="button" disabled>▢ Kopyala</button>
+          </div>
+        </div>
+        <p class="error" id="errorMessage" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card">
+        <div class="info-icon">01</div>
+        <h3>Harf – sayı eşleştirmesi</h3>
+        <p>Her harf, programdaki sabit sayısal karşılığı üzerinden temsil edilir.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">02</div>
+        <h3>Anahtar sistemi</h3>
+        <p>Belirlenen anahtar değeri, her harfin sayısal karşılığına eklenir.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">03</div>
+        <h3>Geri dönüştürme</h3>
+        <p>Aynı anahtar kullanılarak sayısal değerler tekrar harflere çevrilir.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>RECAMÁN CIPHER</span>
+      <span>Recamán tabanlı şifreleme projesi</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
